@@ -125,8 +125,8 @@ carries that widget's site key, which is the public half and belongs in the page
    mailer falls back to `env.TURNSTILE_SECRET` only when `turnstile_ref` is unset,
    and that secret belongs to a *different* widget — the one `techguywithabeard.com`
    ships (`0x4AAAAAAD5MeaGLtwlOoiYM`). This page sends a Products-widget token
-   (`0x4AAAAAAD3zZhlPo_O_mrmP`, the same key `tomatick.us` and `mykk.us` ship, both
-   of which set `TURNSTILE_SECRET_PRODUCTS`). Leaving it NULL verifies a Products
+   (`0x4AAAAAAD3zZhlPo_O_mrmP`, the same key `mykk.us` ships, which also sets
+   `TURNSTILE_SECRET_PRODUCTS`). Leaving it NULL verifies a Products
    token against the tgwab widget's secret, so every submission dies at
    `siteverify` while the widget itself renders perfectly.
 3. Add `file-viewer.us` to the shared Products widget's hostname list, then run
