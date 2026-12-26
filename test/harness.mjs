@@ -219,7 +219,7 @@ await check("support: family page structure and status wording (§1)", async () 
 // route away from the one the monitoring config already points at.
 await check("support: posts to the house mailer, nothing else (§6)", async () => {
   const html = await readFile(join(ROOT, "support.html"), "utf8");
-  const host = /https:\/\/mailer\.thompsonblack\.us\/contact\/\$\{product\}/.test(html);
+  const host = /https:\/\/mailer\.tgwab\.us\/contact\/\$\{product\}/.test(html);
   const slug = /const product = 'file_viewer_us';/.test(html);
   if (!host) console.log("  contact endpoint is not the house mailer");
   if (!slug) console.log("  registry slug is not file_viewer_us");
@@ -474,7 +474,7 @@ await check("no literal copyright year in any page (§1)", async () => {
 
 // External-resource network failures (e.g. the analytics script offline) are allowed;
 // CSP violations are worded differently ("Refused to...") and still fail this check.
-const ALLOW = [/plausible/i, /thompsonblack/i, /challenges\.cloudflare\.com/i, /turnstile/i,
+const ALLOW = [/plausible/i, /challenges\.cloudflare\.com/i, /turnstile/i,
   /net::ERR/i, /Failed to load resource/i];
 const realErrors = consoleErrors.filter((e) => !ALLOW.some((re) => re.test(e)));
 await check("no unexpected console/CSP errors", () => realErrors.length === 0);

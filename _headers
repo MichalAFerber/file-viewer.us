@@ -9,7 +9,7 @@
 # which §7 and §6 require for the contact form on /support.
 #   script-src  challenges.cloudflare.com  — the Turnstile widget script
 #   frame-src   challenges.cloudflare.com  — the challenge iframe it opens
-#   connect-src mailer.thompsonblack.us    — the /contact/<product> fetch(); this
+#   connect-src mailer.tgwab.us    — the /contact/<product> fetch(); this
 #               is a connect-src concern, NOT form-action, which is a navigation
 #               directive and does not apply to fetch() (§7).
 # form-action stays 'none': the form has no action attribute and never navigates,
@@ -19,4 +19,4 @@
   X-Frame-Options: DENY
   Referrer-Policy: no-referrer
   Permissions-Policy: geolocation=(), microphone=(), camera=(), interest-cohort=()
-  Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-inline' https://plausible.thompsonblack.us https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; manifest-src 'self'; connect-src 'self' https://plausible.thompsonblack.us https://mailer.thompsonblack.us; frame-src https://challenges.cloudflare.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-inline' https://plausible.tgwab.us https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; manifest-src 'self'; connect-src 'self' https://plausible.tgwab.us https://mailer.tgwab.us; frame-src https://challenges.cloudflare.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'

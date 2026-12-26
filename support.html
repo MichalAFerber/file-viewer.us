@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Support — File Viewer</title>
   <!-- Privacy-friendly, cookieless analytics (self-hosted Plausible) -->
-  <script defer data-domain="file-viewer.us" src="https://plausible.thompsonblack.us/js/script.js"></script>
+  <script defer data-domain="file-viewer.us" src="https://plausible.tgwab.us/js/script.js"></script>
   <!-- Cloudflare Turnstile — the anti-abuse check on the contact form (DS §7) -->
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <meta name="description" content="Get help with any File Viewer tool, or send the maintainer a message. Files stay on your device — we never need one to answer a question." />
@@ -640,7 +640,7 @@
       btn.disabled = true;
       status.textContent = 'Sending…';
       try {
-        const res = await fetch(`https://mailer.thompsonblack.us/contact/${product}`, {
+        const res = await fetch(`https://mailer.tgwab.us/contact/${product}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(data),

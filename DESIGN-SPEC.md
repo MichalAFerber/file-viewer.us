@@ -101,7 +101,7 @@ design/template files (this spec). See §16.
 **Shared constants (identical everywhere):**
 
 - Analytics tag (in `<head>`, `defer`):
-  `<script defer data-domain="<domain>" src="https://plausible.thompsonblack.us/js/script.js"></script>`
+  `<script defer data-domain="<domain>" src="https://plausible.tgwab.us/js/script.js"></script>`
 - GitHub link (header, opens in new tab): `https://github.com/MichalAFerber/<type>-web-viewer`
 - Footer credit (verbatim): `© 2026 | Created with ❤️ by [Michal Ferber](https://michalferber.dev), aka [TechGuyWithABeard](https://techguywithabeard.com)`
 - Background-color storage key: `mykk-bg` (cookie + `localStorage`).
@@ -763,7 +763,7 @@ Rules:
 <meta name="theme-color" content="#ffffff" id="themeColor">
 <meta name="description" content="…viewer-specific…">
 <title><Type> Viewer</title>
-<script defer data-domain="<domain>" src="https://plausible.thompsonblack.us/js/script.js"></script>
+<script defer data-domain="<domain>" src="https://plausible.tgwab.us/js/script.js"></script>
 <link rel="icon" href="data:image/svg+xml,<URL-ENCODED file_type_*.svg>">
 ```
 
@@ -894,7 +894,7 @@ readMode -> "text" | "arraybuffer"
   X-Frame-Options: DENY
   Referrer-Policy: no-referrer
   Permissions-Policy: geolocation=(), microphone=(), camera=(), interest-cohort=()
-  Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline' https://plausible.thompsonblack.us; style-src 'unsafe-inline' https:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src https://plausible.thompsonblack.us; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline' https://plausible.tgwab.us; style-src 'unsafe-inline' https:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src https://plausible.tgwab.us; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 ```
 Adjust the middle directives per §9. Keep `default-src 'none'`, the framing
 protections, and `connect-src`/`script-src` limited to Plausible. Confirm every
