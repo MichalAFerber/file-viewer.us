@@ -246,6 +246,34 @@ await check("support: publishes support@, never contact_to (§6)", async () => {
   return body.includes("support@file-viewer.us") && !/michal@file-viewer\.us/.test(body);
 });
 
+// Send the form under the real policy, with stand-ins for Turnstile and the mailer. If the
+// mailer drops out of connect-src, the page says "Network error" and only this check notices.
+// (page-view.mjs does the same for the analytics server.)
+await check("support: the policy lets the form reach the mailer (§12)", async () => {
+  const support = await browser.newPage();
+  const mail = [];
+  await support.route(/^https:/, (route) => {
+    const url = new URL(route.request().url());
+    if (url.hostname === "challenges.cloudflare.com") {
+      return route.fulfill({ contentType: "text/javascript",
+        body: `document.querySelector(".cf-turnstile").innerHTML = '<input type="hidden" name="cf-turnstile-response" value="stand-in">';` });
+    }
+    if (url.hostname !== "mailer.tgwab.us") return route.abort();
+    mail.push(route.request().postDataJSON());
+    return route.fulfill({ headers: { "access-control-allow-origin": "*" }, json: { sent: true } });
+  });
+  await support.goto(`http://localhost:${PORT}/support`, { waitUntil: "load" });
+  await support.fill("#contact-form [name=name]", "Pat Doe");
+  await support.fill("#contact-form [name=email]", "pat@example.test");
+  await support.fill("#contact-form [name=message]", "A made-up message");
+  await support.click("#contact-form button[type=submit]");
+  await support.waitForFunction(() => !/^(Sending.*)?$/.test(document.getElementById("contact-status").textContent.trim()));
+  const said = await support.locator("#contact-status").textContent();
+  await support.close();
+  if (!/on its way/.test(said) || mail.length !== 1) throw new Error(`${mail.length} sent; the page says "${said.trim()}"`);
+  return mail[0].email === "pat@example.test" && mail[0].message === "A made-up message";
+});
+
 // ------------------------------------------------- family router (§6.10) ---
 const mapJson = JSON.parse(await readFile(join(ROOT, "family-map.json"), "utf8"));
 
