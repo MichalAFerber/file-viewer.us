@@ -897,7 +897,7 @@ readMode -> "text" | "arraybuffer"
   X-Frame-Options: DENY
   Referrer-Policy: no-referrer
   Permissions-Policy: geolocation=(), microphone=(), camera=(), interest-cohort=()
-  Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline' https://plausible.tgwab.us; style-src 'unsafe-inline' https:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src https://plausible.tgwab.us; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-inline' https://plausible.tgwab.us; style-src 'unsafe-inline' https:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src https://plausible.tgwab.us; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 ```
 Adjust the middle directives per §9. Keep `default-src 'none'`, the framing
 protections, and `connect-src`/`script-src` limited to Plausible. Confirm every
