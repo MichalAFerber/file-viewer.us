@@ -144,7 +144,8 @@ carries that widget's site key, which is the public half and belongs in the page
 ## Credits
 
 Card/file-type icons from [vscode-icons](https://github.com/vscode-icons/vscode-icons)
-(MIT). Analytics by self-hosted, cookieless [Plausible](https://plausible.io/).
+(CC BY-SA 4.0, except other companies' logos). Analytics by
+self-hosted, cookieless [Plausible](https://plausible.io/).
 Anti-abuse by [Cloudflare Turnstile](https://www.cloudflare.com/products/turnstile/);
 transactional mail through the house mailer Worker.
 

@@ -993,7 +993,7 @@ apple-touch-icon.png  # 180×180 touch icon (§7.1)
 robots.txt            # allow all + sitemap pointer (§7.1)
 sitemap.xml           # single-URL sitemap (§7.1)
 README.md             # features, supported types, deploy, credits (see reference)
-LICENSE               # MIT + bundled-component notices (highlight.js BSD-3, js-beautify MIT, vscode-icons MIT)
+LICENSE               # MIT + bundled-component notices (highlight.js BSD-3, js-beautify MIT, vscode-icons CC BY-SA 4.0)
 .gitignore            # OS/editor cruft
 ```
 - Develop on a feature branch; open a PR into `main`; Cloudflare auto-deploys
