@@ -5,6 +5,7 @@ import http from "node:http";
 import { readFile, readdir } from "node:fs/promises";
 import { existsSync, statSync } from "node:fs";
 import { join, normalize } from "node:path";
+import { checkPageView } from "./page-view.mjs";
 
 const ROOT = process.cwd();
 const PORT = Number(process.env.PORT) || 8099;
@@ -62,7 +63,9 @@ const browser = await chromium.launch(
 );
 const page = await browser.newPage();
 const consoleErrors = [];
-page.on("console", (m) => { if (m.type() === "error") consoleErrors.push(m.text()); });
+// the live analytics server is never part of a test; page-view.mjs covers it with a copy
+await page.route("https://plausible.tgwab.us/**", (route) => route.abort());
+page.on("console", (m) => { if (m.type() === "error") consoleErrors.push(`${m.text()} ${m.location().url}`); });
 page.on("pageerror", (e) => consoleErrors.push(String(e)));
 
 const results = [];
@@ -478,6 +481,9 @@ const ALLOW = [/plausible/i, /challenges\.cloudflare\.com/i, /turnstile/i,
   /net::ERR/i, /Failed to load resource/i];
 const realErrors = consoleErrors.filter((e) => !ALLOW.some((re) => re.test(e)));
 await check("no unexpected console/CSP errors", () => realErrors.length === 0);
+
+// -- what the analytics server gets: never a query, a hash, a click, or a private referrer
+await checkPageView({ browser, check, root: ROOT, port: PORT });
 
 await browser.close();
 server.close();

@@ -100,8 +100,10 @@ design/template files (this spec). See §16.
 
 **Shared constants (identical everywhere):**
 
-- Analytics tag (in `<head>`, `defer`):
-  `<script defer data-domain="<domain>" src="https://plausible.tgwab.us/js/script.js"></script>`
+- Analytics tags (in `<head>`, `defer`), and `page-view.js`, the same file in every repo. It
+  keeps the file's name, the links in a file, and the full referrer away from Plausible:
+  `<script defer src="page-view.js"></script>`
+  `<script defer data-domain="<domain>" src="https://plausible.tgwab.us/js/script.manual.js"></script>`
 - GitHub link (header, opens in new tab): `https://github.com/MichalAFerber/<type>-web-viewer`
 - Footer credit (verbatim): `© 2026 | Created with ❤️ by [Michal Ferber](https://michalferber.dev), aka [TechGuyWithABeard](https://techguywithabeard.com)`
 - Background-color storage key: `mykk-bg` (cookie + `localStorage`).
@@ -763,7 +765,8 @@ Rules:
 <meta name="theme-color" content="#ffffff" id="themeColor">
 <meta name="description" content="…viewer-specific…">
 <title><Type> Viewer</title>
-<script defer data-domain="<domain>" src="https://plausible.tgwab.us/js/script.js"></script>
+<script defer src="page-view.js"></script>
+<script defer data-domain="<domain>" src="https://plausible.tgwab.us/js/script.manual.js"></script>
 <link rel="icon" href="data:image/svg+xml,<URL-ENCODED file_type_*.svg>">
 ```
 
