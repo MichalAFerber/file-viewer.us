@@ -41,9 +41,10 @@ cookieless [Plausible](https://plausible.io/) analytics.
 
 ## Try it with a sample
 
-The hub ships a [`samples/`](samples/) folder with a ready-to-test file for every
-viewer — the landing page links each one under **"Try it with a sample."** Grab a
-file, then drop it into the matching viewer:
+The hub ships a [`samples/`](samples/) folder with ready-to-test files, and
+[file-viewer.us/samples](https://file-viewer.us/samples) links each one. Grab a file,
+then drop it into the matching viewer. APK, DMG, and EXE Viewer have no sample file:
+each one shows an example of its own.
 
 ```
 samples/
@@ -77,7 +78,7 @@ adapter contract + parity checklist).
 - `index.html` — the hub landing page (self-contained, no build).
 - `support.html` — support page + contact form (posts to the house mailer).
 - `samples.html` · `credits.html` · `privacy.html` · `terms.html` · `404.html` — the rest of the site.
-- `samples/` — one ready-to-test file per viewer.
+- `samples/` — ready-to-test files for every viewer but APK, DMG, and EXE.
 - `DESIGN-SPEC.md` — the design & build spec for the whole family.
 - `_headers` — Cloudflare Pages security headers (strict CSP).
 

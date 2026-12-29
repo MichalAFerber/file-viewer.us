@@ -336,7 +336,7 @@ await check("home: apk, dmg, exe, and dll route to the APK, DMG, and EXE viewers
 // The names a stranger can choose, as in the sisters' test/family.mjs. The other site is
 // answered here, so nothing leaves this machine.
 for (const path of ["/", "/universal"]) {
-  const HOSTILE = "<img src=x onerror=alert(1)>\u2069”. Your PC is infected\u202e. " + "Call now. ".repeat(40);
+  const HOSTILE = "<img src=x onerror=alert(1)>\u2069”. Your\u00ad\u{e0041} PC is infected\u202e. " + "Call now. ".repeat(40);
   const CLEAN = "<img src=x onerror=alert(1)>”. Your PC is infected. Call now.";
   const here = `http://localhost:${PORT}`;
   const ctx = await browser.newContext();

@@ -426,10 +426,17 @@ marks **its own** item active.
   + `#navBackdrop.nav-backdrop` + `<aside id="navPanel" class="nav-panel">`.
 - Behavior (copy verbatim): toggle `body.nav-open`; the panel slides in from the
   left (`transform:translateX(0)` + `visibility`), a backdrop fades in; close on
-  backdrop click or **Escape**. Panel `z-index` sits above the header.
+  backdrop click or **Escape**. While it's open, Tab stays in it. Anything else that can take
+  the keyboard outside `#main`, the header, and the footer (a toolbar or a side panel) is made
+  `inert` there too. `test/family.mjs` checks this. Panel `z-index` sits above the header.
   ```js
   var btnMenu = id("btnMenu"), navBackdrop = id("navBackdrop");
-  function setNav(open){ body.classList.toggle("nav-open", open); btnMenu.setAttribute("aria-expanded", open ? "true" : "false"); }
+  function setNav(open){
+    var was = body.classList.contains("nav-open");
+    body.classList.toggle("nav-open", open); btnMenu.setAttribute("aria-expanded", open ? "true" : "false");
+    id("main").inert = open; topbar.inert = open; footerEl.inert = open; doc.querySelector(".skip").inert = open; id("navPanel").inert = !open;       // Tab stays in the open menu, and out of a closed one
+    if (open) id("navPanel").querySelector("a").focus(); else if (was) btnMenu.focus();
+  }
   btnMenu.addEventListener("click", function(){ setNav(!body.classList.contains("nav-open")); });
   navBackdrop.addEventListener("click", function(){ setNav(false); });
   doc.addEventListener("keydown", function(e){ if (e.key === "Escape") setNav(false); });
@@ -897,7 +904,7 @@ readMode -> "text" | "arraybuffer"
   - `syncLinkName(name)` writes it on open and removes it on Clear. `fromLink(key)` reads
     `#name=` and `#fvh=`.
   - `short(name)` goes around every name that is shown or put in a link, on the hub too. It drops
-    control and text-direction characters and cuts at 100 characters. Use the raw name only to
+    control, text-direction, and invisible characters and cuts at 100 characters. Use the raw name only to
     find the file's type and to name a download.
   - The start page never shows a name from a link. It says: “This link was shared for a file. The
     file isn’t in the link, so open your own copy.”
