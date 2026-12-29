@@ -322,8 +322,8 @@ await check("home: mp3 and webm route to the new viewers (map v2)", async () => 
   return audioMsg.includes("belongs to Audio Viewer") && videoMsg.includes("belongs to Video Viewer");
 });
 
-await check("home: apk, exe, and dll route to the APK and EXE viewers", async () => {
-  const want = { apk: "looks like an Android app — it belongs to APK Viewer.", exe: "looks like a Windows program — it belongs to EXE Viewer.", dll: "looks like a Windows program — it belongs to EXE Viewer." };
+await check("home: apk, dmg, exe, and dll route to the APK, DMG, and EXE viewers", async () => {
+  const want = { apk: "looks like an Android app — it belongs to APK Viewer.", dmg: "looks like a Mac disk image — it belongs to DMG Viewer.", exe: "looks like a Windows program — it belongs to EXE Viewer.", dll: "looks like a Windows program — it belongs to EXE Viewer." };
   for (const ext of Object.keys(want)) {
     await page.setInputFiles("#fileInput", { name: "file." + ext, mimeType: "", buffer: Buffer.from("x") });
     await page.waitForSelector("#routeCard:not([hidden])");

@@ -23,6 +23,7 @@ Each viewer is one self-contained HTML file (no build step) and works offline. F
 - [Video Viewer](https://video-viewer.us/): MP4, WebM, MKV & more with keyboard shortcuts & frame capture
 - [APK Viewer](https://apk-viewer.us/): What an app can ask for, who signed it, and what’s inside
 - [EXE Viewer](https://exe-viewer.us/): Who signed a program and what it says about itself
+- [DMG Viewer](https://dmg-viewer.us/): Who signed a Mac app and what it can ask for
 
 ## Links
 

@@ -10,7 +10,7 @@ into the one that fits and it renders locally in your browser, nothing uploaded.
 
 ## The family
 
-Seventeen dedicated viewers, listed A→Z (the same order as the **☰ Viewers** menu
+Eighteen dedicated viewers, listed A→Z (the same order as the **☰ Viewers** menu
 in every header):
 
 | Viewer | Site | Handles |
@@ -19,6 +19,7 @@ in every header):
 | **Audio** | [audio-viewer.us](https://audio-viewer.us/) | MP3, WAV, FLAC, OGG & more with ID3 tags, cover art & a waveform |
 | **Cert** | [cert-viewer.us](https://cert-viewer.us/) | X.509 certificates, CSRs & keys — subject/issuer, validity, SANs, fingerprints (`.pem .der .crt .cer .csr`) |
 | **Data** | [data-viewer.us](https://data-viewer.us/) | JSON, YAML, CSV, XML & TOML with a collapsible tree + table view |
+| **DMG** | [dmg-viewer.us](https://dmg-viewer.us/) | Who signed a Mac app and what it can ask for (`.dmg`) |
 | **DOCX** | [docx-viewer.us](https://docx-viewer.us/) | Word documents with formatting, styles, tables & images (`.docx`) |
 | **EML** | [eml-viewer.us](https://eml-viewer.us/) | Email messages — headers, HTML/plain body, attachments, SPF/DKIM/DMARC (`.eml`) |
 | **ePUB** | [epub-viewer.us](https://epub-viewer.us/) | EPUB e-books with chapters, images & styling |

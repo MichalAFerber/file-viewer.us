@@ -7,7 +7,7 @@
   <!-- Privacy-friendly, cookieless analytics (self-hosted Plausible) -->
   <script defer src="/page-view.js"></script>
   <script defer data-domain="file-viewer.us" src="https://plausible.tgwab.us/js/script.manual.js"></script>
-  <meta name="description" content="Fast, single-file browser viewers for HTML, Markdown, PDF, EPUB, Office, email, logs, images, audio, video, and Android and Windows apps. No build, no uploads — works offline." />
+  <meta name="description" content="Fast, single-file browser viewers for HTML, Markdown, PDF, EPUB, Office, email, logs, images, audio, video, and Android, Mac, and Windows apps. No build, no uploads — works offline." />
   <meta name="author" content="Michal Ferber" />
   <meta name="color-scheme" content="dark light" />
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0e14" />
@@ -17,7 +17,7 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="File Viewer — a family of fast, single-file web viewers" />
-  <meta property="og:description" content="Fast, single-file, browser-based viewers for HTML, Markdown, PDF, EPUB, data, Office documents, email, logs, certificates, Android and Windows apps, and more. No build, no uploads, works offline." />
+  <meta property="og:description" content="Fast, single-file, browser-based viewers for HTML, Markdown, PDF, EPUB, data, Office documents, email, logs, certificates, Android, Mac, and Windows apps, and more. No build, no uploads, works offline." />
   <meta property="og:url" content="https://file-viewer.us/" />
   <meta property="og:site_name" content="File Viewer" />
   <meta property="og:image" content="https://file-viewer.us/og.png" />
@@ -25,11 +25,11 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="File Viewer" />
-  <meta name="twitter:description" content="Fast, single-file, offline-friendly viewers for HTML, Markdown, ePUB, Data, PDF, Office docs, email, logs, certificates, Android and Windows apps, and more." />
+  <meta name="twitter:description" content="Fast, single-file, offline-friendly viewers for HTML, Markdown, ePUB, Data, PDF, Office docs, email, logs, certificates, Android, Mac, and Windows apps, and more." />
   <meta name="twitter:image" content="https://file-viewer.us/og.png" />
   <link rel="canonical" href="https://file-viewer.us/" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"File Viewer","url":"https://file-viewer.us/","description":"A family of fast, single-file, offline-friendly file viewers for HTML, Markdown, ePUB, Data, PDF, DOCX, Sheets, EML, PPTX, Log, Cert, Publisher, audio, video, APK, EXE, and image files (PNG, JPEG, TIFF, and more)."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"File Viewer","url":"https://file-viewer.us/","description":"A family of fast, single-file, offline-friendly file viewers for HTML, Markdown, ePUB, Data, PDF, DOCX, Sheets, EML, PPTX, Log, Cert, Publisher, audio, video, APK, DMG, EXE, and image files (PNG, JPEG, TIFF, and more)."}</script>
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='23' y='23' width='17' height='17' rx='3' fill='%23e5484d'/%3E%3Crect x='41' y='19' width='17' height='21' rx='3' fill='%234293e6'/%3E%3Crect x='59' y='23' width='17' height='17' rx='3' fill='%2346a758'/%3E%3Crect x='16' y='31' width='68' height='51' rx='9' fill='%23ef9d2a'/%3E%3Crect x='16' y='40' width='68' height='42' rx='9' fill='%23f6d24c'/%3E%3C/svg%3E" />
   <link rel="alternate icon" href="/favicon.ico" sizes="any" />
@@ -768,6 +768,27 @@
           </div>
         </article>
 
+        <!-- DMG VIEWER -->
+        <article class="card" style="--accent:#0f766e">
+          <div class="card-head">
+            <div class="badge"><svg class="badge-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="5" fill="#0f766e"/><circle cx="16" cy="13.5" r="7.5" fill="#ccfbf1"/><circle cx="16" cy="13.5" r="2.4" fill="#0f766e"/><path d="M8 25h11" stroke="#ccfbf1" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="25" r="1.4" fill="#5eead4"/></svg></div>
+            <div>
+              <h2>DMG Viewer</h2>
+              <div class="repo">dmg-viewer.us</div>
+            </div>
+          </div>
+          <p>See who signed a Mac app inside a disk image (.dmg), what it can ask for, and whether Apple’s ticket is attached. Read in your browser. Nothing is uploaded or run.</p>
+          <div class="tags"><span class="tag">dmg</span><span class="tag">macos</span><span class="tag">code-signing</span><span class="tag">notarization</span><span class="tag">single-file</span><span class="tag">offline</span><span class="tag">privacy</span></div>
+          <div class="actions">
+            <a class="btn btn-gh" href="https://github.com/MichalAFerber/dmg-viewer.us" target="_blank" rel="noopener" aria-label="DMG Viewer on GitHub">
+              <svg class="ico"><use href="#i-github"/></svg>
+            </a>
+            <a class="btn btn-site" href="https://dmg-viewer.us/" target="_blank" rel="noopener" aria-label="Open dmg-viewer.us">
+              <svg class="ico"><use href="#i-globe"/></svg> dmg-viewer.us <span class="arrow">↗</span>
+            </a>
+          </div>
+        </article>
+
         <!-- DOCX VIEWER -->
         <article class="card" style="--accent:#2b579a">
           <div class="card-head">
@@ -1104,6 +1125,7 @@
       audio:    { domain:"audio-viewer.us"     , label:"Audio Viewer"     , kind:"an audio file" },
       cert:     { domain:"cert-viewer.us"      , label:"Cert Viewer"      , kind:"a certificate" },
       data:     { domain:"data-viewer.us"      , label:"Data Viewer"      , kind:"a data file" },
+      dmg:      { domain:"dmg-viewer.us"       , label:"DMG Viewer"       , kind:"a Mac disk image" },
       docx:     { domain:"docx-viewer.us"      , label:"DOCX Viewer"      , kind:"a Word document" },
       eml:      { domain:"eml-viewer.us"       , label:"EML Viewer"       , kind:"an email file" },
       epub:     { domain:"epub-viewer.us"      , label:"EPUB Viewer"      , kind:"an e-book" },
@@ -1123,6 +1145,8 @@
     var FAMILY_MAP = {
       // apk
       apk:"apk",
+      // dmg
+      dmg:"dmg",
       // exe
       exe:"exe", dll:"exe",
       // sheets
