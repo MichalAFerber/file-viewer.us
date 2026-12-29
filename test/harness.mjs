@@ -3,7 +3,7 @@
 import { chromium } from "playwright";
 import http from "node:http";
 import { readFile, readdir } from "node:fs/promises";
-import { existsSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { join, normalize } from "node:path";
 import { checkPageView } from "./page-view.mjs";
 
@@ -320,6 +320,61 @@ await check("home: mp3 and webm route to the new viewers (map v2)", async () => 
   const videoMsg = await page.locator("#routeMsg").textContent();
   await page.keyboard.press("Escape");
   return audioMsg.includes("belongs to Audio Viewer") && videoMsg.includes("belongs to Video Viewer");
+});
+
+await check("home: apk, exe, and dll route to the APK and EXE viewers", async () => {
+  const want = { apk: "looks like an Android app — it belongs to APK Viewer.", exe: "looks like a Windows program — it belongs to EXE Viewer.", dll: "looks like a Windows program — it belongs to EXE Viewer." };
+  for (const ext of Object.keys(want)) {
+    await page.setInputFiles("#fileInput", { name: "file." + ext, mimeType: "", buffer: Buffer.from("x") });
+    await page.waitForSelector("#routeCard:not([hidden])");
+    if (!(await page.locator("#routeMsg").textContent()).endsWith(want[ext])) return false;
+    await page.keyboard.press("Escape");
+  }
+  return true;
+});
+
+// The names a stranger can choose, as in the sisters' test/family.mjs. The other site is
+// answered here, so nothing leaves this machine.
+for (const path of ["/", "/universal"]) {
+  const HOSTILE = "<img src=x onerror=alert(1)>\u2069”. Your PC is infected\u202e. " + "Call now. ".repeat(40);
+  const CLEAN = "<img src=x onerror=alert(1)>”. Your PC is infected. Call now.";
+  const here = `http://localhost:${PORT}`;
+  const ctx = await browser.newContext();
+  await ctx.route((url) => url.origin !== here, (route) => route.fulfill({ contentType: "text/html", body: "" }));
+  const p = await ctx.newPage(), alerts = [];
+  p.on("dialog", (d) => { alerts.push(d.message()); d.dismiss(); });
+  const read = (sel) => p.evaluate((s) => { const n = document.querySelector(s); return { text: n.textContent, tags: n.children.length }; }, sel);
+  // plain text, cut short, and no direction marks but the page's own pair around the name
+  const fit = ({ text, tags }) => tags === 0 && text.startsWith("“\u2068" + CLEAN) && text.length < 220 &&
+    text.match(/[\u2066-\u2069\u202a-\u202e]/g).join("") === "\u2068\u2069";
+  await p.goto(here + path, { waitUntil: "load" });
+  await p.setInputFiles("#fileInput", { name: HOSTILE + ".apk", mimeType: "", buffer: Buffer.from("x") });
+  await p.waitForSelector("#routeCard:not([hidden])");
+  const offer = await read("#routeMsg");
+  const [tab] = await Promise.all([p.waitForEvent("popup"), p.click("#routeGo")]);
+  await tab.waitForURL((url) => url.protocol === "https:");
+  const passed = decodeURIComponent(tab.url());
+  await tab.close();
+  await p.click("#routeDismiss");
+  await p.setInputFiles("#fileInput", { name: HOSTILE + ".xyz", mimeType: "", buffer: Buffer.from("x") });
+  await p.waitForSelector("#toast.show");
+  const toast = await read("#toast");
+  await check(`${path}: a stranger's file name in the offer is plain, clean, and short`, () => fit(offer));
+  await check(`${path}: and so is the name passed on`, () => passed.startsWith("https://apk-viewer.us/#fvh=" + CLEAN) &&
+    passed.length < 140 && !/[\u2066-\u2069\u202a-\u202e]/.test(passed));
+  await check(`${path}: and the one in the "isn’t supported" note`, () => fit(toast) && alerts.length === 0);
+  await ctx.close();
+}
+
+await check("home, tools, samples, and universal list every viewer in family-map.json, A to Z", async () => {
+  const { family } = JSON.parse(readFileSync(join(ROOT, "family-map.json"), "utf8"));
+  const read = (f) => readFileSync(join(ROOT, f), "utf8");
+  const found = (f, re) => [...read(f).matchAll(re)].map((m) => m[1]).join();
+  const want = Object.values(family).map((s) => s.domain).sort().join();
+  return found("index.html", /<div class="repo">([^<]+)<\/div>/g) === want &&
+    found("tools.html", /<a class="btn btn-site" href="https:\/\/([^/]+)\/"/g) === want &&
+    found("samples.html", /<a class="sample-open" href="https:\/\/([^/]+)\/"/g) === want &&
+    read("universal.html").includes(`${Object.keys(family).length} viewers — `);
 });
 
 await check("slim nav fits expanded at the 768px tier", async () => {

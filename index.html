@@ -7,7 +7,7 @@
   <!-- Privacy-friendly, cookieless analytics (self-hosted Plausible) -->
   <script defer src="/page-view.js"></script>
   <script defer data-domain="file-viewer.us" src="https://plausible.tgwab.us/js/script.manual.js"></script>
-  <meta name="description" content="Fast, single-file browser viewers for HTML, Markdown, PDF, EPUB, Office, email, logs, images, audio and video. No build, no uploads — works offline." />
+  <meta name="description" content="Fast, single-file browser viewers for HTML, Markdown, PDF, EPUB, Office, email, logs, images, audio, video, and Android and Windows apps. No build, no uploads — works offline." />
   <meta name="author" content="Michal Ferber" />
   <meta name="color-scheme" content="dark light" />
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0e14" />
@@ -17,7 +17,7 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="File Viewer — a family of fast, single-file web viewers" />
-  <meta property="og:description" content="Fast, single-file, browser-based viewers for HTML, Markdown, PDF, EPUB, data, Office documents, email, logs, certificates and more. No build, no uploads, works offline." />
+  <meta property="og:description" content="Fast, single-file, browser-based viewers for HTML, Markdown, PDF, EPUB, data, Office documents, email, logs, certificates, Android and Windows apps, and more. No build, no uploads, works offline." />
   <meta property="og:url" content="https://file-viewer.us/" />
   <meta property="og:site_name" content="File Viewer" />
   <meta property="og:image" content="https://file-viewer.us/og.png" />
@@ -25,11 +25,11 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="File Viewer" />
-  <meta name="twitter:description" content="Fast, single-file, offline-friendly viewers for HTML, Markdown, ePUB, Data, PDF, Office docs, email, logs, certificates and more." />
+  <meta name="twitter:description" content="Fast, single-file, offline-friendly viewers for HTML, Markdown, ePUB, Data, PDF, Office docs, email, logs, certificates, Android and Windows apps, and more." />
   <meta name="twitter:image" content="https://file-viewer.us/og.png" />
   <link rel="canonical" href="https://file-viewer.us/" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"File Viewer","url":"https://file-viewer.us/","description":"A family of fast, single-file, offline-friendly file viewers for HTML, Markdown, ePUB, Data, PDF, DOCX, Sheets, EML, PPTX, Log, Cert, Publisher, and image files (PNG, JPEG, TIFF, and more)."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"File Viewer","url":"https://file-viewer.us/","description":"A family of fast, single-file, offline-friendly file viewers for HTML, Markdown, ePUB, Data, PDF, DOCX, Sheets, EML, PPTX, Log, Cert, Publisher, audio, video, APK, EXE, and image files (PNG, JPEG, TIFF, and more)."}</script>
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='23' y='23' width='17' height='17' rx='3' fill='%23e5484d'/%3E%3Crect x='41' y='19' width='17' height='21' rx='3' fill='%234293e6'/%3E%3Crect x='59' y='23' width='17' height='17' rx='3' fill='%2346a758'/%3E%3Crect x='16' y='31' width='68' height='51' rx='9' fill='%23ef9d2a'/%3E%3Crect x='16' y='40' width='68' height='42' rx='9' fill='%23f6d24c'/%3E%3C/svg%3E" />
   <link rel="alternate icon" href="/favicon.ico" sizes="any" />
@@ -684,6 +684,27 @@
     <main id="main">
       <div class="grid" id="viewers">
 
+        <!-- APK VIEWER -->
+        <article class="card" style="--accent:#15803d">
+          <div class="card-head">
+            <div class="badge"><svg class="badge-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="2" width="18" height="28" rx="4" fill="#15803d"/><rect x="10" y="6" width="12" height="17" rx="1.5" fill="#dcfce7"/><circle cx="16" cy="26.5" r="1.4" fill="#dcfce7"/></svg></div>
+            <div>
+              <h2>APK Viewer</h2>
+              <div class="repo">apk-viewer.us</div>
+            </div>
+          </div>
+          <p>See what an Android app (.apk) can ask for, who signed it, and whether it changed since. Read in your browser. Nothing is uploaded or run.</p>
+          <div class="tags"><span class="tag">android</span><span class="tag">apk</span><span class="tag">permissions</span><span class="tag">single-file</span><span class="tag">offline</span><span class="tag">privacy</span></div>
+          <div class="actions">
+            <a class="btn btn-gh" href="https://github.com/MichalAFerber/apk-viewer.us" target="_blank" rel="noopener" aria-label="APK Viewer on GitHub">
+              <svg class="ico"><use href="#i-github"/></svg>
+            </a>
+            <a class="btn btn-site" href="https://apk-viewer.us/" target="_blank" rel="noopener" aria-label="Open apk-viewer.us">
+              <svg class="ico"><use href="#i-globe"/></svg> apk-viewer.us <span class="arrow">↗</span>
+            </a>
+          </div>
+        </article>
+
         <!-- AUDIO VIEWER -->
         <article class="card" style="--accent:#f59e0b">
           <div class="card-head">
@@ -806,6 +827,27 @@
             </a>
             <a class="btn btn-site" href="https://epub-viewer.us/" target="_blank" rel="noopener" aria-label="Open epub-viewer.us">
               <svg class="ico"><use href="#i-globe"/></svg> epub-viewer.us <span class="arrow">↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- EXE VIEWER -->
+        <article class="card" style="--accent:#1d4ed8">
+          <div class="card-head">
+            <div class="badge"><svg class="badge-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="28" height="24" rx="4" fill="#1d4ed8"/><path d="M2 11h28v13a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#dbeafe"/><circle cx="6.5" cy="7.5" r="1.2" fill="#fff"/><circle cx="10.5" cy="7.5" r="1.2" fill="#fff"/><path d="M8 15.5l4.5 4L8 23.5M15.5 23.5H23" fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div>
+              <h2>EXE Viewer</h2>
+              <div class="repo">exe-viewer.us</div>
+            </div>
+          </div>
+          <p>See who signed a Windows program (.exe or .dll) and what it says about itself. Read in your browser. Nothing is uploaded or run.</p>
+          <div class="tags"><span class="tag">exe</span><span class="tag">dll</span><span class="tag">windows</span><span class="tag">authenticode</span><span class="tag">single-file</span><span class="tag">offline</span><span class="tag">privacy</span></div>
+          <div class="actions">
+            <a class="btn btn-gh" href="https://github.com/MichalAFerber/exe-viewer.us" target="_blank" rel="noopener" aria-label="EXE Viewer on GitHub">
+              <svg class="ico"><use href="#i-github"/></svg>
+            </a>
+            <a class="btn btn-site" href="https://exe-viewer.us/" target="_blank" rel="noopener" aria-label="Open exe-viewer.us">
+              <svg class="ico"><use href="#i-globe"/></svg> exe-viewer.us <span class="arrow">↗</span>
             </a>
           </div>
         </article>
@@ -1058,12 +1100,14 @@
     "use strict";
         /* FV-MAP-START — generated from family-map.json (canonical); deep-equality enforced by the harness */
     var FAMILY = {
+      apk:      { domain:"apk-viewer.us"       , label:"APK Viewer"       , kind:"an Android app" },
       audio:    { domain:"audio-viewer.us"     , label:"Audio Viewer"     , kind:"an audio file" },
       cert:     { domain:"cert-viewer.us"      , label:"Cert Viewer"      , kind:"a certificate" },
       data:     { domain:"data-viewer.us"      , label:"Data Viewer"      , kind:"a data file" },
       docx:     { domain:"docx-viewer.us"      , label:"DOCX Viewer"      , kind:"a Word document" },
       eml:      { domain:"eml-viewer.us"       , label:"EML Viewer"       , kind:"an email file" },
       epub:     { domain:"epub-viewer.us"      , label:"EPUB Viewer"      , kind:"an e-book" },
+      exe:      { domain:"exe-viewer.us"       , label:"EXE Viewer"       , kind:"a Windows program" },
       html:     { domain:"html-viewer.us"      , label:"HTML Viewer"      , kind:"a web or source-code file" },
       image:    { domain:"image-viewer.us"     , label:"Image Viewer"     , kind:"an image" },
       log:      { domain:"log-viewer.us"       , label:"Log Viewer"       , kind:"a log file" },
@@ -1077,6 +1121,10 @@
     var FAMILY_HUB = "file-viewer.us";
     var FAMILY_NAMES = {"robots.txt":"html"};
     var FAMILY_MAP = {
+      // apk
+      apk:"apk",
+      // exe
+      exe:"exe", dll:"exe",
       // sheets
       "123":"sheets", xlsx:"sheets", xlsm:"sheets", xlsb:"sheets", xls:"sheets", xlt:"sheets", xltx:"sheets", xltm:"sheets",
       xlam:"sheets", ods:"sheets", fods:"sheets", dif:"sheets", prn:"sheets", dbf:"sheets", numbers:"sheets", xlml:"sheets",
@@ -1131,6 +1179,18 @@
     var body = document.body;
     function id(s) { return document.getElementById(s); }
 
+    // The name of a file, made fit to show: no control characters, nothing that
+    // reverses the reading order (U+202E and its kin make "gpj.exe" look like "exe.jpg"), and not
+    // endless. A name made only of blanks, some of which don't count as spaces, comes back empty.
+    function short(name){
+      var s = String(name == null ? "" : name)
+        .replace(/[\t\r\n\u2028\u2029]+/g, " ")
+        .replace(/[\u0000-\u001f\u007f-\u009f\u061c\u200b\u200e\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, "")
+        .trim();
+      if (!/[^\s\p{Default_Ignorable_Code_Point}\u2800]/u.test(s)) return "";
+      return s.length > 100 ? s.slice(0, 100).replace(/[\ud800-\udbff]$/, "") + "…" : s;
+    }
+
     var toastTimer = null, toastClearTimer = null;
     function toast(msg) {
       var t = id("toast");
@@ -1155,7 +1215,7 @@
       if (id("routeCard").hidden) routePrevFocus = document.activeElement;
       routeFile = file; routeKey = key;
       var t = FAMILY[key];
-      id("routeMsg").textContent = "\u201C\u2068" + file.name + "\u2069\u201D looks like " + t.kind + " \u2014 it belongs to " + t.label + ".";
+      id("routeMsg").textContent = "\u201C\u2068" + short(file.name) + "\u2069\u201D looks like " + t.kind + " \u2014 it belongs to " + t.label + ".";
       id("routeGo").textContent = "Open " + t.domain + " \u2197";
       id("routeSub").textContent = "Your file stays on this device \u2014 nothing is uploaded.";
       id("routeGo").disabled = false;
@@ -1183,7 +1243,7 @@
     }
     function route(file) {
       if (!familyRoute(file)) {
-        toast("\u201C\u2068" + file.name + "\u2069\u201D isn\u2019t supported by the File Viewer family (yet)");
+        toast("\u201C\u2068" + short(file.name) + "\u2069\u201D isn\u2019t supported by the File Viewer family (yet)");
       }
     }
 
@@ -1191,7 +1251,7 @@
       if (!routeFile || id("routeGo").disabled) return;               // no double-fire
       cancelHandoff();
       var t = FAMILY[routeKey], origin = "https://" + t.domain, file = routeFile;
-      var w = window.open(origin + "/#fvh=" + encodeURIComponent(file.name));
+      var w = window.open(origin + "/#fvh=" + encodeURIComponent(short(file.name)));
       if (!w) { id("routeSub").textContent = "Couldn\u2019t open the tab \u2014 allow pop-ups for this site and try again."; return; }
       id("routeGo").disabled = true;
       var h = {};

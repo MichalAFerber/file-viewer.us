@@ -10,16 +10,19 @@ into the one that fits and it renders locally in your browser, nothing uploaded.
 
 ## The family
 
-Thirteen dedicated viewers, listed A→Z (the same order as the **☰ Viewers** menu
+Seventeen dedicated viewers, listed A→Z (the same order as the **☰ Viewers** menu
 in every header):
 
 | Viewer | Site | Handles |
 | --- | --- | --- |
+| **APK** | [apk-viewer.us](https://apk-viewer.us/) | What an app can ask for, who signed it, and what’s inside (`.apk`) |
+| **Audio** | [audio-viewer.us](https://audio-viewer.us/) | MP3, WAV, FLAC, OGG & more with ID3 tags, cover art & a waveform |
 | **Cert** | [cert-viewer.us](https://cert-viewer.us/) | X.509 certificates, CSRs & keys — subject/issuer, validity, SANs, fingerprints (`.pem .der .crt .cer .csr`) |
 | **Data** | [data-viewer.us](https://data-viewer.us/) | JSON, YAML, CSV, XML & TOML with a collapsible tree + table view |
 | **DOCX** | [docx-viewer.us](https://docx-viewer.us/) | Word documents with formatting, styles, tables & images (`.docx`) |
 | **EML** | [eml-viewer.us](https://eml-viewer.us/) | Email messages — headers, HTML/plain body, attachments, SPF/DKIM/DMARC (`.eml`) |
 | **ePUB** | [epub-viewer.us](https://epub-viewer.us/) | EPUB e-books with chapters, images & styling |
+| **EXE** | [exe-viewer.us](https://exe-viewer.us/) | Who signed a program and what it says about itself (`.exe .dll`) |
 | **HTML** | [html-viewer.us](https://html-viewer.us/) | Rendered HTML plus syntax-highlighted CSS / JS / TS source |
 | **Image** | [image-viewer.us](https://image-viewer.us/) | Any image — PNG, JPEG, WebP, SVG plus TIFF, TGA, QOI, PCX, PPM, farbfeld, DDS; zoom, EXIF, export to PNG |
 | **Log** | [log-viewer.us](https://log-viewer.us/) | Large logs with virtual scrolling, level coloring & search (`.log .txt`) |
@@ -28,6 +31,7 @@ in every header):
 | **PPTX** | [pptx-viewer.us](https://pptx-viewer.us/) | PowerPoint slides with text, shapes & layout (`.pptx`) |
 | **PUB** | [pub-viewer.us](https://pub-viewer.us/) | Microsoft Publisher metadata & extracted text — best-effort (`.pub`) |
 | **Sheets** | [sheets-viewer.us](https://sheets-viewer.us/) | Excel / ODS spreadsheets with multiple sheets & formulas (`.xlsx .xls .ods .csv`) |
+| **Video** | [video-viewer.us](https://video-viewer.us/) | MP4, WebM, MKV & more with keyboard shortcuts & frame capture |
 
 Every viewer shares the same shell: a **☰ family menu** to jump between them, an
 **auto-hiding header**, a **pick-any-background-color** control, strict
