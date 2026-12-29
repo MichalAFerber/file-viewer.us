@@ -61,6 +61,7 @@ brand-new viewer green-field, or (b) bring an existing viewer up to parity with
 | **pub** | `pub-web-viewer` ✅ | `pub-viewer.us` | custom publication | `PUB Viewer` |
 | **apk** | `apk-viewer.us` ✅ | `apk-viewer.us` | custom phone | `APK Viewer` |
 | **exe** | `exe-viewer.us` ✅ | `exe-viewer.us` | custom program window | `EXE Viewer` |
+| **dmg** | `dmg-viewer.us` ✅ | `dmg-viewer.us` | custom disk | `DMG Viewer` |
 | **file** *(hub)* | `file-web-viewer` ✅ | `file-viewer.us` | 🗂️ folder emoji (SVG `<text>`) | `File Viewer` |
 
 † vscode-icons' `file_type_pdf.svg` is ~46 KB — too heavy to inline (and to reuse
@@ -91,9 +92,10 @@ design/template files (this spec). See §16.
 - **sheets:** `.xlsx .xlsm .xlsb .xls .xlt .xltx .xltm .xlam .ods .fods .dif .prn .dbf .numbers` *(CSV/TSV stay with **data** — no overlap)*
 - **apk:** `.apk`
 - **exe:** `.exe .dll`
+- **dmg:** `.dmg`
 
-> The list above predates the 2026-07 viewers. The **full 17-viewer map** —
-> including eml, pptx, log, cert, pub, image, audio, video, apk, and exe — is canonical in
+> The list above predates the 2026-07 viewers. The **full 18-viewer map** —
+> including eml, pptx, log, cert, pub, image, audio, video, apk, dmg, and exe — is canonical in
 > **`family-map.json`** (this repo) and mirrored as `FAMILY_MAP` in §6.10.
 > One known as-built exception to "no overlap": both markdown and log accept
 > `.txt`; **markdown owns it for routing** (§6.10). Note also that
@@ -419,15 +421,22 @@ marks **its own** item active.
   these are `<img>` in the body, the CSP **`img-src` must allow `data:`** (it
   does on every viewer). The menu markup is **byte-identical** across viewers —
   only the active item differs.
-- Order now: Home · APK · Audio · Cert · Data · DOCX · EML · ePUB · EXE · HTML · Image · Log · Markdown · PDF · PPTX · PUB · Sheets · Video.
+- Order now: Home · APK · Audio · Cert · Data · DMG · DOCX · EML · ePUB · EXE · HTML · Image · Log · Markdown · PDF · PPTX · PUB · Sheets · Video.
 - Markup: `#btnMenu` (`.tip.tip-l`, `aria-expanded`, `aria-controls="navPanel"`)
   + `#navBackdrop.nav-backdrop` + `<aside id="navPanel" class="nav-panel">`.
 - Behavior (copy verbatim): toggle `body.nav-open`; the panel slides in from the
   left (`transform:translateX(0)` + `visibility`), a backdrop fades in; close on
-  backdrop click or **Escape**. Panel `z-index` sits above the header.
+  backdrop click or **Escape**. While it's open, Tab stays in it. Anything else that can take
+  the keyboard outside `#main`, the header, and the footer (a toolbar or a side panel) is made
+  `inert` there too. `test/family.mjs` checks this. Panel `z-index` sits above the header.
   ```js
   var btnMenu = id("btnMenu"), navBackdrop = id("navBackdrop");
-  function setNav(open){ body.classList.toggle("nav-open", open); btnMenu.setAttribute("aria-expanded", open ? "true" : "false"); }
+  function setNav(open){
+    var was = body.classList.contains("nav-open");
+    body.classList.toggle("nav-open", open); btnMenu.setAttribute("aria-expanded", open ? "true" : "false");
+    id("main").inert = open; topbar.inert = open; footerEl.inert = open; doc.querySelector(".skip").inert = open; id("navPanel").inert = !open;       // Tab stays in the open menu, and out of a closed one
+    if (open) id("navPanel").querySelector("a").focus(); else if (was) btnMenu.focus();
+  }
   btnMenu.addEventListener("click", function(){ setNav(!body.classList.contains("nav-open")); });
   navBackdrop.addEventListener("click", function(){ setNav(false); });
   doc.addEventListener("keydown", function(e){ if (e.key === "Escape") setNav(false); });
@@ -469,6 +478,7 @@ constants; the harness keeps them honest (see *Governance* below).
       audio:    { domain:"audio-viewer.us"     , label:"Audio Viewer"     , kind:"an audio file" },
       cert:     { domain:"cert-viewer.us"      , label:"Cert Viewer"      , kind:"a certificate" },
       data:     { domain:"data-viewer.us"      , label:"Data Viewer"      , kind:"a data file" },
+      dmg:      { domain:"dmg-viewer.us"       , label:"DMG Viewer"       , kind:"a Mac disk image" },
       docx:     { domain:"docx-viewer.us"      , label:"DOCX Viewer"      , kind:"a Word document" },
       eml:      { domain:"eml-viewer.us"       , label:"EML Viewer"       , kind:"an email file" },
       epub:     { domain:"epub-viewer.us"      , label:"EPUB Viewer"      , kind:"an e-book" },
@@ -488,6 +498,8 @@ constants; the harness keeps them honest (see *Governance* below).
     var FAMILY_MAP = {
       // apk
       apk:"apk",
+      // dmg
+      dmg:"dmg",
       // exe
       exe:"exe", dll:"exe",
       // sheets
@@ -892,12 +904,12 @@ readMode -> "text" | "arraybuffer"
   - `syncLinkName(name)` writes it on open and removes it on Clear. `fromLink(key)` reads
     `#name=` and `#fvh=`.
   - `short(name)` goes around every name that is shown or put in a link, on the hub too. It drops
-    control and text-direction characters and cuts at 100 characters. Use the raw name only to
+    control, text-direction, and invisible characters and cuts at 100 characters. Use the raw name only to
     find the file's type and to name a download.
   - The start page never shows a name from a link. It says: “This link was shared for a file. The
     file isn’t in the link, so open your own copy.”
   - `test/family.mjs`, the same file in every sister, checks all of this, the menu, and the offers
-    for apk and exe files.
+    for apk, dmg, and exe files.
 - **`_headers` ships a strict CSP** (§10). Tighten it per viewer:
   - html: needs `style-src/img/font/media … https:` so rendered pages can pull
     external CSS/fonts/images; `script-src` stays `'unsafe-inline'` + Plausible
@@ -1307,22 +1319,26 @@ bump in all embeds. REGISTRY.md's File Viewer row grows to 15 `<fmt>` repos.
 
 ---
 
-## 17.3 **apk & exe** — ✅ SHIPPED (2026-12-29)
+## 17.3 **apk, dmg & exe** — ✅ SHIPPED (2026-12-29)
 
-Both are live: **apk-viewer.us** (`APK Viewer`) and **exe-viewer.us** (`EXE Viewer`). The family now
-has 17 viewers, and the map has 199 extensions. Both sites read a file and **never run it**.
+All three are live: **apk-viewer.us** (`APK Viewer`), **dmg-viewer.us** (`DMG Viewer`), and
+**exe-viewer.us** (`EXE Viewer`). The family now has 18 viewers, and the map has 200 extensions. The
+sites read a file and **never run it**.
 
 - **APK** — `.apk`: what the app can ask for, who signed it, whether it changed since, and what's
   inside. `apk-core.js` reads the ZIP, the packed manifest, and the resource table.
+- **DMG** — `.dmg`: who signed the Mac app inside, whether its main program changed since, what it can
+  ask for, and whether Apple's ticket is attached. `disk-core.js` reads the image and its file
+  system, and `dmg-core.js` reads the app.
 - **EXE** — `.exe` and `.dll`: who signed the program, whether it changed since, and what it says
   about itself. `exe-core.js` reads the PE headers, the imports, the resources, and the version
   block.
-- **Shared:** `sign-core.js`, which checks certificates and signatures, is the same file in both
-  repos. Change them together.
+- **Shared:** `sign-core.js`, which checks certificates and signatures, is the same file in all
+  three repos. Change them together.
 - **No libraries**, so `credits.html` has no entry for them.
-- **They refuse odd files.** A file can be built so that the phone or the PC reads it one way and
-  the page another. So each page accepts only the forms that real build tools write, and says when
-  it can't read a file. Neither page ever calls a file safe.
+- **They refuse odd files.** A file can be built so that the phone or the computer reads it one way
+  and the page another. So each page accepts only the forms that real build tools write, and says when
+  it can't read a file. No page ever calls a file safe.
 - **The example is built in** ("See an example"), so there's no sample file to download, and
   `samples.html` links to the site itself.
 - `.msi` and `.aab` belong to no viewer.

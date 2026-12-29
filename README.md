@@ -10,7 +10,7 @@ into the one that fits and it renders locally in your browser, nothing uploaded.
 
 ## The family
 
-Seventeen dedicated viewers, listed A→Z (the same order as the **☰ Viewers** menu
+Eighteen dedicated viewers, listed A→Z (the same order as the **☰ Viewers** menu
 in every header):
 
 | Viewer | Site | Handles |
@@ -19,6 +19,7 @@ in every header):
 | **Audio** | [audio-viewer.us](https://audio-viewer.us/) | MP3, WAV, FLAC, OGG & more with ID3 tags, cover art & a waveform |
 | **Cert** | [cert-viewer.us](https://cert-viewer.us/) | X.509 certificates, CSRs & keys — subject/issuer, validity, SANs, fingerprints (`.pem .der .crt .cer .csr`) |
 | **Data** | [data-viewer.us](https://data-viewer.us/) | JSON, YAML, CSV, XML & TOML with a collapsible tree + table view |
+| **DMG** | [dmg-viewer.us](https://dmg-viewer.us/) | Who signed a Mac app and what it can ask for (`.dmg`) |
 | **DOCX** | [docx-viewer.us](https://docx-viewer.us/) | Word documents with formatting, styles, tables & images (`.docx`) |
 | **EML** | [eml-viewer.us](https://eml-viewer.us/) | Email messages — headers, HTML/plain body, attachments, SPF/DKIM/DMARC (`.eml`) |
 | **ePUB** | [epub-viewer.us](https://epub-viewer.us/) | EPUB e-books with chapters, images & styling |
@@ -40,9 +41,10 @@ cookieless [Plausible](https://plausible.io/) analytics.
 
 ## Try it with a sample
 
-The hub ships a [`samples/`](samples/) folder with a ready-to-test file for every
-viewer — the landing page links each one under **"Try it with a sample."** Grab a
-file, then drop it into the matching viewer:
+The hub ships a [`samples/`](samples/) folder with ready-to-test files, and
+[file-viewer.us/samples](https://file-viewer.us/samples) links each one. Grab a file,
+then drop it into the matching viewer. APK, DMG, and EXE Viewer have no sample file:
+each one shows an example of its own.
 
 ```
 samples/
@@ -76,7 +78,7 @@ adapter contract + parity checklist).
 - `index.html` — the hub landing page (self-contained, no build).
 - `support.html` — support page + contact form (posts to the house mailer).
 - `samples.html` · `credits.html` · `privacy.html` · `terms.html` · `404.html` — the rest of the site.
-- `samples/` — one ready-to-test file per viewer.
+- `samples/` — ready-to-test files for every viewer but APK, DMG, and EXE.
 - `DESIGN-SPEC.md` — the design & build spec for the whole family.
 - `_headers` — Cloudflare Pages security headers (strict CSP).
 
