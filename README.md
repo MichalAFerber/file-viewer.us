@@ -139,12 +139,13 @@ carries that widget's site key, which is the public half and belongs in the page
 ## Deviations
 
 - §1—footer credit year rendered at build time—this family is static HTML with no build step, so the year is computed at page load from `new Date().getFullYear()`; it is never a literal, which is the failure the rule exists to prevent—2026-08-12—permanent
-- §7—contact form posts to a same-origin path—the File Viewer family ships no Pages Functions to proxy through, so the form posts cross-origin to the mailer route §6 names (`mailer.thompsonblack.us/contact/<product>`), authorized by `connect-src` rather than `form-action`—2026-08-12—permanent
+- §7—contact form posts to a same-origin path—the File Viewer family ships no Pages Functions to proxy through, so the form posts cross-origin to the mailer route §6 names (`mailer.tgwab.us/contact/<product>`), authorized by `connect-src` rather than `form-action`—2026-08-12—permanent
 
 ## Credits
 
 Card/file-type icons from [vscode-icons](https://github.com/vscode-icons/vscode-icons)
-(MIT). Analytics by self-hosted, cookieless [Plausible](https://plausible.io/).
+(CC BY-SA 4.0, except other companies' logos). Analytics by
+self-hosted, cookieless [Plausible](https://plausible.io/).
 Anti-abuse by [Cloudflare Turnstile](https://www.cloudflare.com/products/turnstile/);
 transactional mail through the house mailer Worker.
 

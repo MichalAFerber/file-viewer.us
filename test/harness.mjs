@@ -5,6 +5,7 @@ import http from "node:http";
 import { readFile, readdir } from "node:fs/promises";
 import { existsSync, statSync } from "node:fs";
 import { join, normalize } from "node:path";
+import { checkPageView } from "./page-view.mjs";
 
 const ROOT = process.cwd();
 const PORT = Number(process.env.PORT) || 8099;
@@ -62,7 +63,9 @@ const browser = await chromium.launch(
 );
 const page = await browser.newPage();
 const consoleErrors = [];
-page.on("console", (m) => { if (m.type() === "error") consoleErrors.push(m.text()); });
+// the live analytics server is never part of a test; page-view.mjs covers it with a copy
+await page.route("https://plausible.tgwab.us/**", (route) => route.abort());
+page.on("console", (m) => { if (m.type() === "error") consoleErrors.push(`${m.text()} ${m.location().url}`); });
 page.on("pageerror", (e) => consoleErrors.push(String(e)));
 
 const results = [];
@@ -219,7 +222,7 @@ await check("support: family page structure and status wording (§1)", async () 
 // route away from the one the monitoring config already points at.
 await check("support: posts to the house mailer, nothing else (§6)", async () => {
   const html = await readFile(join(ROOT, "support.html"), "utf8");
-  const host = /https:\/\/mailer\.thompsonblack\.us\/contact\/\$\{product\}/.test(html);
+  const host = /https:\/\/mailer\.tgwab\.us\/contact\/\$\{product\}/.test(html);
   const slug = /const product = 'file_viewer_us';/.test(html);
   if (!host) console.log("  contact endpoint is not the house mailer");
   if (!slug) console.log("  registry slug is not file_viewer_us");
@@ -241,6 +244,34 @@ await check("support: real Turnstile site key, not a test key (§7)", async () =
 await check("support: publishes support@, never contact_to (§6)", async () => {
   const body = await page.locator("main").innerText();
   return body.includes("support@file-viewer.us") && !/michal@file-viewer\.us/.test(body);
+});
+
+// Send the form under the real policy, with stand-ins for Turnstile and the mailer. If the
+// mailer drops out of connect-src, the page says "Network error" and only this check notices.
+// (page-view.mjs does the same for the analytics server.)
+await check("support: the policy lets the form reach the mailer (§12)", async () => {
+  const support = await browser.newPage();
+  const mail = [];
+  await support.route(/^https:/, (route) => {
+    const url = new URL(route.request().url());
+    if (url.hostname === "challenges.cloudflare.com") {
+      return route.fulfill({ contentType: "text/javascript",
+        body: `document.querySelector(".cf-turnstile").innerHTML = '<input type="hidden" name="cf-turnstile-response" value="stand-in">';` });
+    }
+    if (url.hostname !== "mailer.tgwab.us") return route.abort();
+    mail.push(route.request().postDataJSON());
+    return route.fulfill({ headers: { "access-control-allow-origin": "*" }, json: { sent: true } });
+  });
+  await support.goto(`http://localhost:${PORT}/support`, { waitUntil: "load" });
+  await support.fill("#contact-form [name=name]", "Pat Doe");
+  await support.fill("#contact-form [name=email]", "pat@example.test");
+  await support.fill("#contact-form [name=message]", "A made-up message");
+  await support.click("#contact-form button[type=submit]");
+  await support.waitForFunction(() => !/^(Sending.*)?$/.test(document.getElementById("contact-status").textContent.trim()));
+  const said = await support.locator("#contact-status").textContent();
+  await support.close();
+  if (!/on its way/.test(said) || mail.length !== 1) throw new Error(`${mail.length} sent; the page says "${said.trim()}"`);
+  return mail[0].email === "pat@example.test" && mail[0].message === "A made-up message";
 });
 
 // ------------------------------------------------- family router (§6.10) ---
@@ -474,10 +505,13 @@ await check("no literal copyright year in any page (§1)", async () => {
 
 // External-resource network failures (e.g. the analytics script offline) are allowed;
 // CSP violations are worded differently ("Refused to...") and still fail this check.
-const ALLOW = [/plausible/i, /thompsonblack/i, /challenges\.cloudflare\.com/i, /turnstile/i,
+const ALLOW = [/plausible/i, /challenges\.cloudflare\.com/i, /turnstile/i,
   /net::ERR/i, /Failed to load resource/i];
 const realErrors = consoleErrors.filter((e) => !ALLOW.some((re) => re.test(e)));
 await check("no unexpected console/CSP errors", () => realErrors.length === 0);
+
+// -- what the analytics server gets: never a query, a hash, a click, or a private referrer
+await checkPageView({ browser, check, root: ROOT, port: PORT });
 
 await browser.close();
 server.close();
