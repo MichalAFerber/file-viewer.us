@@ -59,6 +59,8 @@ brand-new viewer green-field, or (b) bring an existing viewer up to parity with
 | **log** | `log-web-viewer` ✅ | `log-viewer.us` | custom terminal | `Log Viewer` |
 | **cert** | `cert-web-viewer` ✅ | `cert-viewer.us` | custom shield | `Cert Viewer` |
 | **pub** | `pub-web-viewer` ✅ | `pub-viewer.us` | custom publication | `PUB Viewer` |
+| **apk** | `apk-viewer.us` ✅ | `apk-viewer.us` | custom phone | `APK Viewer` |
+| **exe** | `exe-viewer.us` ✅ | `exe-viewer.us` | custom program window | `EXE Viewer` |
 | **file** *(hub)* | `file-web-viewer` ✅ | `file-viewer.us` | 🗂️ folder emoji (SVG `<text>`) | `File Viewer` |
 
 † vscode-icons' `file_type_pdf.svg` is ~46 KB — too heavy to inline (and to reuse
@@ -87,9 +89,11 @@ design/template files (this spec). See §16.
 - **data:** `.json .jsonc .json5 .jsonld .ndjson .yaml .yml .toml .csv .tsv .xml .rss .atom .graphql .gql`
 - **docx:** `.docx .docm .dotx .dotm` rendered; `.doc .dot .rtf .odt` accepted-with-notice
 - **sheets:** `.xlsx .xlsm .xlsb .xls .xlt .xltx .xltm .xlam .ods .fods .dif .prn .dbf .numbers` *(CSV/TSV stay with **data** — no overlap)*
+- **apk:** `.apk`
+- **exe:** `.exe .dll`
 
-> The list above predates the 2026-07 viewers. The **full 13-viewer map** —
-> including eml, pptx, log, cert, pub, and image — is canonical in
+> The list above predates the 2026-07 viewers. The **full 17-viewer map** —
+> including eml, pptx, log, cert, pub, image, audio, video, apk, and exe — is canonical in
 > **`family-map.json`** (this repo) and mirrored as `FAMILY_MAP` in §6.10.
 > One known as-built exception to "no overlap": both markdown and log accept
 > `.txt`; **markdown owns it for routing** (§6.10). Note also that
@@ -107,7 +111,7 @@ design/template files (this spec). See §16.
 - GitHub link (header, opens in new tab): `https://github.com/MichalAFerber/<type>-web-viewer`
 - Footer credit (verbatim): `© 2026 | Created with ❤️ by [Michal Ferber](https://michalferber.dev), aka [TechGuyWithABeard](https://techguywithabeard.com)`
 - Background-color storage key: `mykk-bg` (cookie + `localStorage`).
-- Title format: filename in the bar while viewing; base title (e.g. `Data Viewer`) on the empty screen and after a file’s name (`doc.title = name ? name + " — " + BASE : BASE`).
+- Title format: filename in the bar while viewing; base title (e.g. `Data Viewer`) on the empty screen and after a file’s name (`doc.title = short(name) ? short(name) + " — " + BASE : BASE`; `short()` is in §9).
 
 ---
 
@@ -415,6 +419,7 @@ marks **its own** item active.
   these are `<img>` in the body, the CSP **`img-src` must allow `data:`** (it
   does on every viewer). The menu markup is **byte-identical** across viewers —
   only the active item differs.
+- Order now: Home · APK · Audio · Cert · Data · DOCX · EML · ePUB · EXE · HTML · Image · Log · Markdown · PDF · PPTX · PUB · Sheets · Video.
 - Markup: `#btnMenu` (`.tip.tip-l`, `aria-expanded`, `aria-controls="navPanel"`)
   + `#navBackdrop.nav-backdrop` + `<aside id="navPanel" class="nav-panel">`.
 - Behavior (copy verbatim): toggle `body.nav-open`; the panel slides in from the
@@ -446,7 +451,7 @@ viewer already handles behaves exactly as before.
 > file, redirect with a token, target pulls it down) was considered and
 > **rejected**: it would falsify the published promise on every page ("files
 > never leave your device" — hero, READMEs, privacy pages, notice cards; §9's
-> "No uploads" rule), require loosening `connect-src` in all 14 CSPs, and stand
+> "No uploads" rule), require loosening `connect-src` in every CSP, and stand
 > up an unauthenticated upload endpoint (abuse surface, cost, liability). The
 > hand-off below delivers the same UX with the file never leaving the browser:
 > `postMessage` transfers the `File` between the two tabs via structured clone.
@@ -460,12 +465,14 @@ constants; the harness keeps them honest (see *Governance* below).
 ```js
 /* FV-MAP-START — generated from family-map.json (canonical); deep-equality enforced by the harness */
     var FAMILY = {
+      apk:      { domain:"apk-viewer.us"       , label:"APK Viewer"       , kind:"an Android app" },
       audio:    { domain:"audio-viewer.us"     , label:"Audio Viewer"     , kind:"an audio file" },
       cert:     { domain:"cert-viewer.us"      , label:"Cert Viewer"      , kind:"a certificate" },
       data:     { domain:"data-viewer.us"      , label:"Data Viewer"      , kind:"a data file" },
       docx:     { domain:"docx-viewer.us"      , label:"DOCX Viewer"      , kind:"a Word document" },
       eml:      { domain:"eml-viewer.us"       , label:"EML Viewer"       , kind:"an email file" },
       epub:     { domain:"epub-viewer.us"      , label:"EPUB Viewer"      , kind:"an e-book" },
+      exe:      { domain:"exe-viewer.us"       , label:"EXE Viewer"       , kind:"a Windows program" },
       html:     { domain:"html-viewer.us"      , label:"HTML Viewer"      , kind:"a web or source-code file" },
       image:    { domain:"image-viewer.us"     , label:"Image Viewer"     , kind:"an image" },
       log:      { domain:"log-viewer.us"       , label:"Log Viewer"       , kind:"a log file" },
@@ -479,6 +486,10 @@ constants; the harness keeps them honest (see *Governance* below).
     var FAMILY_HUB = "file-viewer.us";
     var FAMILY_NAMES = {"robots.txt":"html"};
     var FAMILY_MAP = {
+      // apk
+      apk:"apk",
+      // exe
+      exe:"exe", dll:"exe",
       // sheets
       "123":"sheets", xlsx:"sheets", xlsm:"sheets", xlsb:"sheets", xls:"sheets", xlt:"sheets", xltx:"sheets", xltm:"sheets",
       xlam:"sheets", ods:"sheets", fods:"sheets", dif:"sheets", prn:"sheets", dbf:"sheets", numbers:"sheets", xlml:"sheets",
@@ -555,7 +566,7 @@ function familyRoute(file){
   return true;
 }
 // call site (every viewer):
-//   if (!isAccepted(file.name)) { if (!familyRoute(file)) toast("“" + file.name + "” isn’t a supported file type"); return; }
+//   if (!isAccepted(file.name)) { if (!familyRoute(file)) toast("“" + short(file.name) + "” isn’t a supported file type"); return; }
 ```
 
 Self-identity comes from the viewer's existing `DOMAIN` constant (§8), so the
@@ -611,7 +622,7 @@ function showRouteCard(file, key){
   var t = FAMILY[key];
   // ⁨…⁩ (FSI…PDI) bidi-isolate the untrusted name so U+202E-style
   // overrides can't visually reorder the sentence.
-  id("routeMsg").textContent = "“⁨" + file.name + "⁩” looks like " + t.kind + " — it belongs to " + t.label + ".";
+  id("routeMsg").textContent = "“⁨" + short(file.name) + "⁩” looks like " + t.kind + " — it belongs to " + t.label + ".";
   id("routeGo").textContent = "Open " + t.domain + " ↗";
   id("routeSub").textContent = "Your file stays on this device — nothing is uploaded.";
   id("routeGo").disabled = false;
@@ -651,7 +662,7 @@ id("routeGo").addEventListener("click", function(){
   if (!routeFile || id("routeGo").disabled) return;               // no double-fire
   cancelHandoff();
   var t = FAMILY[routeKey], origin = "https://" + t.domain, file = routeFile;
-  var w = window.open(origin + "/#fvh=" + encodeURIComponent(file.name));
+  var w = window.open(origin + "/#fvh=" + encodeURIComponent(short(file.name)));
   if (!w){ id("routeSub").textContent = "Couldn’t open the tab — allow pop-ups for this site and try again."; return; }
   id("routeGo").disabled = true;
   var h = {};
@@ -689,16 +700,13 @@ window.addEventListener("message", function(e){
     e.source.postMessage({ type:"fv-ack" }, e.origin);      // ack = received and handed to the loader
   }
 });
-var fvh = /[#&]fvh=([^&]*)/.exec(location.hash);
-if (fvh){
-  var fvhName = fvh[1];                                     // ⚠️ stranger-controlled — textContent only
-  try { fvhName = decodeURIComponent(fvhName); } catch (_) {}  // malformed %-escapes must not abort the receiver
+var fvhName = fromLink("fvh");                              // ⚠️ stranger-controlled; fromLink() is in §9
+if (fvhName != null){
   history.replaceState(null, "", location.pathname + location.search);  // always clear, opener or not
   if (window.opener){
     try { window.opener.postMessage({ type:"fv-ready" }, "*"); } catch(_){}
     window.opener = null;    // sever the reverse-navigation channel once the ping is out
-    // SHOULD: empty-state sub-line = "Receiving “⁨" + fvhName + "⁩”…" via textContent (FSI…PDI
-    // isolate the untrusted name, as in routeMsg); revert after ~10 s
+    // SHOULD: empty-state sub-line = "Receiving a file…", without its name; revert after ~10 s
   }
 }
 ```
@@ -713,12 +721,12 @@ Rules:
   `FAMILY_ORIGINS`.
 - ⚠️ **XSS:** `file.name` and the decoded `#fvh` value are untrusted input —
   any page anywhere can open a viewer with an arbitrary hash, no gesture
-  required. Every sink they reach (`routeMsg`, `routeGo`, the toast, the
-  "Receiving…" sub-line, `docTitle`) MUST be assigned via `textContent` (or a
+  required. Every sink they reach (`routeMsg`, `routeGo`, the toast,
+  `docTitle`) MUST be assigned via `textContent` (or a
   text node), never `innerHTML` / `insertAdjacentHTML`. With
   `script-src 'unsafe-inline'`, one `innerHTML` here is a zero-click DOM XSS.
 - While the hand-off is pending, the receiver SHOULD show
-  `Receiving “<fvhName>”…` in the empty-state sub-line, reverting to normal
+  `Receiving a file…` in the empty-state sub-line, without the name (§9), reverting to normal
   copy if no file arrives within ~10 s. A direct visit with `#fvh` but no
   `window.opener` shows the normal empty state (the hash is cleared either
   way).
@@ -743,7 +751,7 @@ Rules:
 - ⚠️ **The allowlist is a domain-trust commitment.** A lapsed or transferred
   family domain becomes a trusted hand-off target on every site — a
   file-exfiltration sink that would falsify "files never leave your device."
-  Keep all 14 domains on auto-renew with registrar lock, monitor expiry, and
+  Keep every family domain on auto-renew with registrar lock, monitor expiry, and
   treat the loss of any one as a family-wide incident: remove it from
   `FAMILY` / `FAMILY_ORIGINS` and redeploy every site immediately.
 - The **hub** ships the **sender side only** — map, offer card, drop/paste
@@ -878,6 +886,18 @@ readMode -> "text" | "arraybuffer"
 - **Files never leave the device.** No uploads, no `fetch` of user content.
   (The §6.10 hand-off moves a `File` between two family tabs via `postMessage`
   structured clone — in-browser, never over the network.)
+- **A file's name stays on the device too, and it can be a stranger's words.** The address keeps
+  the open file's name after the `#` (`#name=`), because a browser never sends that part to a
+  server. It was `?name=` until 2026-12-29, and a reload sent it. Older links still work.
+  - `syncLinkName(name)` writes it on open and removes it on Clear. `fromLink(key)` reads
+    `#name=` and `#fvh=`.
+  - `short(name)` goes around every name that is shown or put in a link. It drops control and
+    text-direction characters and cuts at 100 characters. Use the raw name only to find the
+    file's type and to name a download.
+  - The start page never shows a name from a link. It says: “This link was shared for a file. The
+    file isn’t in the link, so open your own copy.”
+  - `test/family.mjs`, the same file in every sister, checks all of this, the menu, and the offers
+    for apk and exe files.
 - **`_headers` ships a strict CSP** (§10). Tighten it per viewer:
   - html: needs `style-src/img/font/media … https:` so rendered pages can pull
     external CSS/fonts/images; `script-src` stays `'unsafe-inline'` + Plausible
@@ -964,6 +984,7 @@ A viewer is at parity when **all** of these pass:
 - [ ] Copy and Clear work; toasts fire.
 - [ ] **Family router:** dropping a sibling viewer's type shows the offer card (not the plain toast); *Open* hands the file to the new tab (`fv-ready` → `fv-file` → `fv-ack`); unmapped types still get the rejection toast.
 - [ ] **Router receiver:** a `fv-file` message from a family origin loads the file; non-family origins are ignored; `#fvh` is cleared on load.
+- [ ] **Names:** the file's name goes after `#name=`; the start page never shows a name from a link; `short()` is around every name that is shown (§9).
 - [ ] **Map parity:** the `/* FV-MAP-START */…/* FV-MAP-END */` block (`FAMILY`, `FAMILY_HUB`, `FAMILY_NAMES`, `FAMILY_MAP`) deep-equals the hub repo's canonical `family-map.json`.
 
 **Planes**
@@ -1178,7 +1199,7 @@ turns "why did this mail fail auth?" into a shareable, self-serve tool.
 
 Both live same-day: **audio-viewer.us** and **video-viewer.us**, built to this
 brief and §13 parity (audio 40/40, video 38/38 in CI), family map **v2** (196
-extensions, 15 viewers) deployed across all 16 pages that embed it
+extensions and 15 viewers then; §17.3 has today's numbers) deployed across all 16 pages that embed it
 (byte-identical, verified), and the cross-origin hand-off verified live in
 production — `.mp3` → Audio and `.webm`/`.mp4` → Video arrive *playing*.
 As-built notes: Theora is dead in Chromium ≥120, so `.ogv` is honesty-card
@@ -1283,6 +1304,28 @@ bump in all embeds. REGISTRY.md's File Viewer row grows to 15 `<fmt>` repos.
 - **P3 — verify & record:** fleet cross-check (map parity + byte-parity), live
   E2E hand-offs (`.mp3` → Audio, `.mp4` and `.webm` → Video), REGISTRY.md
   update, changelog.
+
+---
+
+## 17.3 **apk & exe** — ✅ SHIPPED (2026-12-29)
+
+Both are live: **apk-viewer.us** (`APK Viewer`) and **exe-viewer.us** (`EXE Viewer`). The family now
+has 17 viewers, and the map has 199 extensions. Both sites read a file and **never run it**.
+
+- **APK** — `.apk`: what the app can ask for, who signed it, whether it changed since, and what's
+  inside. `apk-core.js` reads the ZIP, the packed manifest, and the resource table.
+- **EXE** — `.exe` and `.dll`: who signed the program, whether it changed since, and what it says
+  about itself. `exe-core.js` reads the PE headers, the imports, the resources, and the version
+  block.
+- **Shared:** `sign-core.js`, which checks certificates and signatures, is the same file in both
+  repos. Change them together.
+- **No libraries**, so `credits.html` has no entry for them.
+- **They refuse odd files.** A file can be built so that the phone or the PC reads it one way and
+  the page another. So each page accepts only the forms that real build tools write, and says when
+  it can't read a file. Neither page ever calls a file safe.
+- **The example is built in** ("See an example"), so there's no sample file to download, and
+  `samples.html` links to the site itself.
+- `.msi` and `.aab` belong to no viewer.
 
 ---
 

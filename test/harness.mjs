@@ -3,7 +3,7 @@
 import { chromium } from "playwright";
 import http from "node:http";
 import { readFile, readdir } from "node:fs/promises";
-import { existsSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { join, normalize } from "node:path";
 import { checkPageView } from "./page-view.mjs";
 
@@ -320,6 +320,28 @@ await check("home: mp3 and webm route to the new viewers (map v2)", async () => 
   const videoMsg = await page.locator("#routeMsg").textContent();
   await page.keyboard.press("Escape");
   return audioMsg.includes("belongs to Audio Viewer") && videoMsg.includes("belongs to Video Viewer");
+});
+
+await check("home: apk, exe, and dll route to the APK and EXE viewers", async () => {
+  const want = { apk: "looks like an Android app — it belongs to APK Viewer.", exe: "looks like a Windows program — it belongs to EXE Viewer.", dll: "looks like a Windows program — it belongs to EXE Viewer." };
+  for (const ext of Object.keys(want)) {
+    await page.setInputFiles("#fileInput", { name: "file." + ext, mimeType: "", buffer: Buffer.from("x") });
+    await page.waitForSelector("#routeCard:not([hidden])");
+    if (!(await page.locator("#routeMsg").textContent()).endsWith(want[ext])) return false;
+    await page.keyboard.press("Escape");
+  }
+  return true;
+});
+
+await check("home, tools, samples, and universal list every viewer in family-map.json, A to Z", async () => {
+  const { family } = JSON.parse(readFileSync(join(ROOT, "family-map.json"), "utf8"));
+  const read = (f) => readFileSync(join(ROOT, f), "utf8");
+  const found = (f, re) => [...read(f).matchAll(re)].map((m) => m[1]).join();
+  const want = Object.values(family).map((s) => s.domain).sort().join();
+  return found("index.html", /<div class="repo">([^<]+)<\/div>/g) === want &&
+    found("tools.html", /<a class="btn btn-site" href="https:\/\/([^/]+)\/"/g) === want &&
+    found("samples.html", /<a class="sample-open" href="https:\/\/([^/]+)\/"/g) === want &&
+    read("universal.html").includes(`${Object.keys(family).length} viewers — `);
 });
 
 await check("slim nav fits expanded at the 768px tier", async () => {
