@@ -550,6 +550,18 @@
     var body = document.body;
     function id(s) { return document.getElementById(s); }
 
+    // The name of a file, made fit to show: no control characters, nothing that
+    // reverses the reading order (U+202E and its kin make "gpj.exe" look like "exe.jpg"), and not
+    // endless. A name made only of blanks, some of which don't count as spaces, comes back empty.
+    function short(name){
+      var s = String(name == null ? "" : name)
+        .replace(/[\t\r\n\u2028\u2029]+/g, " ")
+        .replace(/[\u0000-\u001f\u007f-\u009f\u061c\u200b\u200e\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, "")
+        .trim();
+      if (!/[^\s\p{Default_Ignorable_Code_Point}\u2800]/u.test(s)) return "";
+      return s.length > 100 ? s.slice(0, 100).replace(/[\ud800-\udbff]$/, "") + "…" : s;
+    }
+
     var toastTimer = null, toastClearTimer = null;
     function toast(msg) {
       var t = id("toast");
@@ -574,7 +586,7 @@
       if (id("routeCard").hidden) routePrevFocus = document.activeElement;
       routeFile = file; routeKey = key;
       var t = FAMILY[key];
-      id("routeMsg").textContent = "\u201C\u2068" + file.name + "\u2069\u201D looks like " + t.kind + " \u2014 it belongs to " + t.label + ".";
+      id("routeMsg").textContent = "\u201C\u2068" + short(file.name) + "\u2069\u201D looks like " + t.kind + " \u2014 it belongs to " + t.label + ".";
       id("routeGo").textContent = "Open " + t.domain + " \u2197";
       id("routeSub").textContent = "Your file stays on this device \u2014 nothing is uploaded.";
       id("routeGo").disabled = false;
@@ -602,7 +614,7 @@
     }
     function route(file) {
       if (!familyRoute(file)) {
-        toast("\u201C\u2068" + file.name + "\u2069\u201D isn\u2019t supported by the File Viewer family (yet)");
+        toast("\u201C\u2068" + short(file.name) + "\u2069\u201D isn\u2019t supported by the File Viewer family (yet)");
       }
     }
 
@@ -610,7 +622,7 @@
       if (!routeFile || id("routeGo").disabled) return;               // no double-fire
       cancelHandoff();
       var t = FAMILY[routeKey], origin = "https://" + t.domain, file = routeFile;
-      var w = window.open(origin + "/#fvh=" + encodeURIComponent(file.name));
+      var w = window.open(origin + "/#fvh=" + encodeURIComponent(short(file.name)));
       if (!w) { id("routeSub").textContent = "Couldn\u2019t open the tab \u2014 allow pop-ups for this site and try again."; return; }
       id("routeGo").disabled = true;
       var h = {};

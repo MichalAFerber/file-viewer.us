@@ -891,9 +891,9 @@ readMode -> "text" | "arraybuffer"
   server. It was `?name=` until 2026-12-29, and a reload sent it. Older links still work.
   - `syncLinkName(name)` writes it on open and removes it on Clear. `fromLink(key)` reads
     `#name=` and `#fvh=`.
-  - `short(name)` goes around every name that is shown or put in a link. It drops control and
-    text-direction characters and cuts at 100 characters. Use the raw name only to find the
-    file's type and to name a download.
+  - `short(name)` goes around every name that is shown or put in a link, on the hub too. It drops
+    control and text-direction characters and cuts at 100 characters. Use the raw name only to
+    find the file's type and to name a download.
   - The start page never shows a name from a link. It says: “This link was shared for a file. The
     file isn’t in the link, so open your own copy.”
   - `test/family.mjs`, the same file in every sister, checks all of this, the menu, and the offers

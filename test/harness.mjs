@@ -333,6 +333,39 @@ await check("home: apk, exe, and dll route to the APK and EXE viewers", async ()
   return true;
 });
 
+// The names a stranger can choose, as in the sisters' test/family.mjs. The other site is
+// answered here, so nothing leaves this machine.
+for (const path of ["/", "/universal"]) {
+  const HOSTILE = "<img src=x onerror=alert(1)>\u2069”. Your PC is infected\u202e. " + "Call now. ".repeat(40);
+  const CLEAN = "<img src=x onerror=alert(1)>”. Your PC is infected. Call now.";
+  const here = `http://localhost:${PORT}`;
+  const ctx = await browser.newContext();
+  await ctx.route((url) => url.origin !== here, (route) => route.fulfill({ contentType: "text/html", body: "" }));
+  const p = await ctx.newPage(), alerts = [];
+  p.on("dialog", (d) => { alerts.push(d.message()); d.dismiss(); });
+  const read = (sel) => p.evaluate((s) => { const n = document.querySelector(s); return { text: n.textContent, tags: n.children.length }; }, sel);
+  // plain text, cut short, and no direction marks but the page's own pair around the name
+  const fit = ({ text, tags }) => tags === 0 && text.startsWith("“\u2068" + CLEAN) && text.length < 220 &&
+    text.match(/[\u2066-\u2069\u202a-\u202e]/g).join("") === "\u2068\u2069";
+  await p.goto(here + path, { waitUntil: "load" });
+  await p.setInputFiles("#fileInput", { name: HOSTILE + ".apk", mimeType: "", buffer: Buffer.from("x") });
+  await p.waitForSelector("#routeCard:not([hidden])");
+  const offer = await read("#routeMsg");
+  const [tab] = await Promise.all([p.waitForEvent("popup"), p.click("#routeGo")]);
+  await tab.waitForURL((url) => url.protocol === "https:");
+  const passed = decodeURIComponent(tab.url());
+  await tab.close();
+  await p.click("#routeDismiss");
+  await p.setInputFiles("#fileInput", { name: HOSTILE + ".xyz", mimeType: "", buffer: Buffer.from("x") });
+  await p.waitForSelector("#toast.show");
+  const toast = await read("#toast");
+  await check(`${path}: a stranger's file name in the offer is plain, clean, and short`, () => fit(offer));
+  await check(`${path}: and so is the name passed on`, () => passed.startsWith("https://apk-viewer.us/#fvh=" + CLEAN) &&
+    passed.length < 140 && !/[\u2066-\u2069\u202a-\u202e]/.test(passed));
+  await check(`${path}: and the one in the "isn’t supported" note`, () => fit(toast) && alerts.length === 0);
+  await ctx.close();
+}
+
 await check("home, tools, samples, and universal list every viewer in family-map.json, A to Z", async () => {
   const { family } = JSON.parse(readFileSync(join(ROOT, "family-map.json"), "utf8"));
   const read = (f) => readFileSync(join(ROOT, f), "utf8");
